@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Família Nova</title>
+<meta name="claude:search" content="Site vitrine dos aplicativos da família Nova: NovaCam, NovaIDM, NovaTV e Nova Clear. Mostra o que cada app faz, para qual sistema é e a versão atual, com botão de download. Visual escuro roxo com neon rosa, no estilo de uma loja de apps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e0b14;--bg2:#1a1426;--card:#201830;--ink:#f3eefc;--mute:#b6a9cf;--v:#7b3fe4;--p:#e23dc4;--neon:linear-gradient(120deg,#7b3fe4,#e23dc4)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Sora,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+header{position:sticky;top:0;z-index:5;background:rgba(14,11,20,.85);backdrop-filter:blur(10px);border-bottom:1px solid #ffffff12}
+header .w{display:flex;align-items:center;gap:16px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;font-size:18px}
+.brand img{height:34px}
+nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;padding:10px 12px;border-radius:10px;color:var(--mute);font-size:15px}
+nav a:hover,nav a:focus-visible{color:var(--ink);background:#ffffff10}
+
+.hero{background:radial-gradient(60% 80% at 75% 40%,#7b3fe455,transparent 70%),radial-gradient(40% 60% at 95% 90%,#e23dc440,transparent 70%),linear-gradient(#241b35,var(--bg));padding:64px 0 72px}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
+h1{font-size:clamp(34px,5.2vw,54px);line-height:1.05;margin:0 0 18px;font-weight:800}
+.hero p{color:var(--mute);font-size:18px;max-width:34em;margin:0 0 28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:0;font:inherit;font-weight:600;cursor:pointer}
+.btn.main{background:var(--neon);color:#fff;box-shadow:0 8px 30px #e23dc455}
+.btn.ghost{background:#ffffff10;color:var(--ink);border:1px solid #ffffff22}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid #f062d6;outline-offset:3px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+
+.stage{position:relative;aspect-ratio:1.15;max-width:560px;justify-self:center;width:100%}
+.stage img{position:absolute;width:44%;border-radius:22%;filter:drop-shadow(0 20px 40px #000a) drop-shadow(0 0 30px #7b3fe466);animation:float 6s ease-in-out infinite}
+.stage .i1{left:2%;top:30%}
+.stage .i2{left:30%;top:0;width:50%;z-index:2;animation-delay:-2s}
+.stage .i3{right:0;top:38%;animation-delay:-4s}
+.stage .i4{left:30%;top:58%;width:34%;z-index:3;animation-delay:-3s}
+@keyframes float{50%{transform:translateY(-12px)}}
+
+section{padding:72px 0}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 10px}
+.lead{color:var(--mute);margin:0 0 36px;max-width:40em}
+
+.apps{display:grid;gap:22px}
+.app{display:grid;grid-template-columns:150px minmax(0,1fr) 220px;gap:28px;align-items:start;background:var(--card);border:1px solid #ffffff14;border-radius:24px;padding:28px}
+.app>img{width:150px;border-radius:24%}
+.app h3{margin:0;font-size:28px;line-height:1.1}
+.tag{display:inline-block;margin:8px 0 12px;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;background:#7b3fe430;color:#d9c7ff}
+.app p{margin:0 0 12px;color:var(--mute)}
+.app ul{margin:0;padding-left:20px}
+.app li{margin:4px 0}
+.side{display:flex;flex-direction:column;gap:10px;background:#00000030;border-radius:16px;padding:18px}
+.side .v{font-size:13px;color:var(--mute)}
+.side b{font-size:22px}
+.side .btn{width:100%}
+.btn[aria-disabled=true]{opacity:.55;cursor:default;box-shadow:none}
+
+.about{background:linear-gradient(120deg,#2a1b48,#3a1640)}
+.about .w{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:40px;align-items:center}
+.about img{width:220px}
+
+footer{padding:28px 0;color:var(--mute);font-size:14px;border-top:1px solid #ffffff12}
+footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media(max-width:900px){
+ .hero .w,.about .w{grid-template-columns:minmax(0,1fr)}
+ .stage{max-width:420px}
+ .app{grid-template-columns:96px minmax(0,1fr)}
+ .app>img{width:96px}
+ .side{grid-column:1/-1}
+ .about img{width:140px}
+}
+@media(max-width:560px){nav a.x{display:none}.app{grid-template-columns:minmax(0,1fr);padding:20px}}
+</style>
+</head>
+<body>
+
+<header><div class="w">
+ <a class="brand" href="#topo"><img src="img/jb.png" alt="">Família Nova</a>
+ <nav><a class="x" href="#novacam">NovaCam</a><a class="x" href="#novaidm">NovaIDM</a><a class="x" href="#novatv">NovaTV</a><a class="x" href="#novaclear">Nova Clear</a><a href="#apps">Apps</a><a href="#sobre">Sobre</a></nav>
+</div></header>
+
+<div class="hero" id="topo"><div class="w">
+ <div>
+  <h1>Apps feitos em casa, pro seu PC, celular e TV.</h1>
+  <p>NovaCam, NovaIDM, NovaTV e Nova Clear: câmera, downloads, TV e faxina no celular, todos com o mesmo jeitinho. Grátis, leves e sem complicação.</p>
+  <div class="cta"><a class="btn main" href="#apps">Ver os apps</a><a class="btn ghost" href="#sobre">Quem faz</a></div>
+ </div>
+ <div class="stage" aria-hidden="true">
+  <img class="i1" src="img/novaidm.png" alt="">
+  <img class="i2" src="img/novacam.svg" alt="">
+  <img class="i3" src="img/novatv.png" alt="">
+  <img class="i4" src="img/novaclear.svg" alt="">
+ </div>
+</div></div>
+
+<section id="apps"><div class="w">
+ <h2>Os apps</h2>
+ <p class="lead">Escolha o seu, veja o que ele faz e baixe a versão mais nova.</p>
+ <div class="apps" id="list"></div>
+</div></section>
+
+<section class="about" id="sobre"><div class="w">
+ <div>
+  <h2>Feito pela JhonathanBoss · Soluções Digitais</h2>
+  <p class="lead" style="margin:0">A família Nova nasceu pra resolver coisas do dia a dia: gravar a webcam do jeito certo, baixar sem dor de cabeça, assistir TV na sala e liberar espaço no celular. Cada app recebe atualização por aqui, assim que sai.</p>
+ </div>
+ <img src="img/jb.png" alt="Logo JB">
+</div></section>
+
+<footer><div class="w"><span>© 2026 JhonathanBoss · Soluções Digitais</span><span>Família Nova</span></div></footer>
+
+<script>
+{
+ const apps = [
+  {id:'novacam', nome:'NovaCam', img:'img/novacam.svg', plat:'Windows · Android', dl:[['Windows','1.0.5','https://github.com/jhonnytec/NovaCam-releases/releases/download/windows-1.0.5/NovaCam-Setup-1.0.5.exe'],['Android','0.2.4','https://github.com/jhonnytec/NovaCam-releases/releases/download/android-0.2.4/NovaCam-0.2.4.apk']],
+   txt:'Câmera para Windows: foto, vídeo e uma janela Live pronta pra usar no OBS.',
+   itens:['Filtros e ajustes de imagem e da webcam','Espelhar e girar, com o texto da roupa aparecendo certo','Vídeos em .mp4, salvos direto em Imagens e Vídeos','Atalhos: Espaço tira foto, R grava, F11 tela cheia']},
+  {id:'novaidm', nome:'NovaIDM', img:'img/novaidm.png', plat:'Windows · Android', dl:[['Windows','1.0.24','https://github.com/jhonnytec/NovaIDM-releases/releases/download/windows-1.0.24/NovaIDM-Setup-1.0.24.exe'],['Android','0.4.24','https://github.com/jhonnytec/NovaIDM-releases/releases/download/android-0.4.24/NovaIDM-0.4.24-A.apk']],
+   txt:'Gerenciador de downloads rápido, com extensão para Chrome, Edge e Brave.',
+   itens:['Várias conexões, pausa, retomada e limite de velocidade','Agendador e categorias','Torrents (magnet e .torrent) escolhendo os arquivos','Proteções: marca de "veio da internet" e recusa de torrents perigosos']},
+  {id:'novatv', nome:'NovaTV', img:'img/novatv.png', plat:'Android TV · celular · tablet', dl:[['Android','0.4.24','https://github.com/jhonnytec/NovaTV-releases/releases/download/android-0.4.24/NovaTV-0.4.24.apk']],
+   txt:'Player de IPTV para TV, projetor e TV box, feito para usar no controle remoto.',
+   itens:['Abre direto em canais públicos abertos, sem login','Aceita a sua própria lista M3U','Toca HLS (m3u8), TS e MP4','Também funciona no celular e no tablet']},
+  {id:'novaclear', nome:'Nova Clear', img:'img/novaclear.svg', plat:'Android', dl:[['Android','1.0.21','https://github.com/jhonnytec/NovaClear-releases/releases/download/android-1.0.21/NovaClear-1.0.21.apk']], rel:'NovaClear',
+   txt:'Libera espaço no celular: mostra o que está pesando e limpa cache e mídias sem dor de cabeça.',
+   itens:['Quanto espaço fotos e vídeos ocupam, com filtro pelos maiores','Apaga várias mídias de uma vez, com a confirmação do próprio Android','Saúde do armazenamento e ranking dos apps mais pesados','Limpeza automática de cache, sem deslogar das contas']}
+ ];
+ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const render = () => document.getElementById('list').innerHTML = apps.map(a => `
+  <article class="app" id="${a.id}">
+   <img src="${a.img}" alt="Ícone do ${esc(a.nome)}">
+   <div>
+    <h3>${esc(a.nome)}</h3>
+    <span class="tag">${esc(a.plat)}</span>
+    <p>${esc(a.txt)}</p>
+    <ul>${a.itens.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
+   </div>
+   <div class="side">
+    <span class="v">Baixar a versão mais nova</span>
+    ${a.dl.map(([p,v,u]) => `<a class="btn main" href="${esc(u)}">${esc(p)} · ${esc(v)}</a>`).join("")}
+    <a class="v" href="https://github.com/jhonnytec/${a.rel || a.nome}-releases/releases">Versões anteriores</a>
+   </div>
+  </article>`).join('');
+ render();
+
+ // Busca no GitHub a versão mais nova de cada sistema (tags "windows-x.y.z" e "android-x.y.z").
+ // Se a busca falhar, ficam as versões escritas acima.
+ const nomes = {windows:'Windows', android:'Android', mac:'Mac', linux:'Linux'};
+ const ext = {windows:/\.(exe|msi)$/i, android:/\.apk$/i};
+ Promise.all(apps.map(async a => {
+  const repo = `jhonnytec/${a.rel || a.nome}-releases`;
+  const r = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=50`);
+  if (!r.ok) return;
+  const rels = (await r.json()).filter(x => !x.draft && !x.prerelease)
+   .sort((x, y) => new Date(y.published_at) - new Date(x.published_at));
+  const achados = {};
+  for (const x of rels) {
+   const m = /^([a-z]+)-v?(.+)$/i.exec(x.tag_name || '');
+   if (!m) continue;
+   const so = m[1].toLowerCase();
+   if (achados[so]) continue;
+   // Versões "-B" são as do emulador (BlueStacks): o site mostra só a do celular.
+   const arqs = (x.assets || []).filter(f => (!ext[so] || ext[so].test(f.name)) && !/-B\.apk$/i.test(f.name));
+   const url = arqs.length === 1 ? arqs[0].browser_download_url : x.html_url;
+   achados[so] = [nomes[so] || m[1], m[2], url];
+  }
+  const ordem = a.dl.map(d => d[0].toLowerCase());
+  const novos = Object.keys(achados).sort((x, y) => (ordem.indexOf(x) + 1 || 99) - (ordem.indexOf(y) + 1 || 99)).map(k => achados[k]);
+  if (novos.length) a.dl = novos;
+ }).map(p => p.catch(() => {}))).then(render);
+}
+</script>
+</body>
+</html>
