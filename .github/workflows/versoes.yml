@@ -1,0 +1,23 @@
+name: Atualizar versões
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: versoes
+jobs:
+  versoes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/versoes.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: |
+          git diff --quiet -- versoes.json && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore: update versions list' versoes.json
+          git push

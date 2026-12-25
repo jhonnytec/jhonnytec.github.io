@@ -1,0 +1,164 @@
+{
+ "novacam": [
+  {
+   "sistema": "Windows",
+   "itens": [
+    {
+     "versao": "1.0.5",
+     "url": "https://github.com/jhonnytec/NovaCam-releases/releases/download/windows-1.0.5/NovaCam-Setup-1.0.5.exe",
+     "tamanho": 152636659,
+     "data": "2026-12-18T07:01:17Z",
+     "notas": "Novo: use a câmera do celular Android no NovaCam. Na aba Câmera, toque em Usar a câmera do celular e leia o QR Code com o app NovaCam do celular (mesmo Wi-Fi). As fotos ficam salvas no PC."
+    },
+    {
+     "versao": "1.0.4",
+     "url": "https://github.com/jhonnytec/NovaCam-releases/releases/download/windows-1.0.4/NovaCam-Setup-1.0.4.exe",
+     "tamanho": 152368134,
+     "data": "2026-12-18T06:11:22Z",
+     "notas": "Desfoque sem atraso e com borda refinada pela placa de vídeo; contorno mais limpo nas mãos; coroa e emojis usam o mapa do rosto e não vão mais para a mão; cadeira vazia não pisca."
+    }
+   ]
+  },
+  {
+   "sistema": "Android",
+   "itens": [
+    {
+     "versao": "0.2.4",
+     "url": "https://github.com/jhonnytec/NovaCam-releases/releases/download/android-0.2.4/NovaCam-0.2.4.apk",
+     "tamanho": 146049470,
+     "data": "2026-12-18T17:41:56Z",
+     "notas": "Atualização do app refeita: o download continua de onde parou se a internet cair, não baixa duas vezes, segue sozinho depois de liberar a permissão e avisa quando terminar. No Android 12 ou mais novo as próximas versões instalam sem pedir confirmação."
+    },
+    {
+     "versao": "0.2.3",
+     "url": "https://github.com/jhonnytec/NovaCam-releases/releases/download/android-0.2.3/NovaCam-0.2.3.apk",
+     "tamanho": 146049394,
+     "data": "2026-12-18T14:27:03Z",
+     "notas": "Aba Câmera nos efeitos: modos do próprio celular (retrato, noite, HDR, retoque), quando o aparelho libera. Desfoque do fundo sem auréola em volta da pessoa."
+    }
+   ]
+  }
+ ],
+ "novaidm": [
+  {
+   "sistema": "Windows",
+   "itens": [
+    {
+     "versao": "1.0.34",
+     "url": "https://github.com/jhonnytec/NovaIDM-releases/releases/download/windows-1.0.34/NovaIDM-Setup-1.0.34.exe",
+     "tamanho": 167286696,
+     "data": "2026-12-25T16:54:16Z",
+     "notas": "Vídeos, Imagens e GIFs em ícones grandes, como no Explorador (botão para voltar à lista)."
+    },
+    {
+     "versao": "1.0.33",
+     "url": "https://github.com/jhonnytec/NovaIDM-releases/releases/download/windows-1.0.33/NovaIDM-Setup-1.0.33.exe",
+     "tamanho": 167286693,
+     "data": "2026-12-25T16:27:53Z",
+     "notas": "Miniaturas nas abas Vídeos e Imagens e opção Compartilhar no menu do item (WhatsApp e outros)."
+    }
+   ]
+  },
+  {
+   "sistema": "Android",
+   "itens": [
+    {
+     "versao": "0.4.29",
+     "url": "https://github.com/jhonnytec/NovaIDM-releases/releases/download/android-0.4.29/NovaIDM-0.4.29-A.apk",
+     "tamanho": 85498278,
+     "data": "2026-12-25T16:54:49Z",
+     "notas": "Imagens e GIFs também viram galeria com miniaturas."
+    },
+    {
+     "versao": "0.4.28",
+     "url": "https://github.com/jhonnytec/NovaIDM-releases/releases/download/android-0.4.28/NovaIDM-0.4.28-A.apk",
+     "tamanho": 85485990,
+     "data": "2026-12-25T16:28:31Z",
+     "notas": "Miniaturas na aba Imagens e opção Compartilhar no menu do item."
+    }
+   ]
+  }
+ ],
+ "novatv": [
+  {
+   "sistema": "Android",
+   "itens": [
+    {
+     "versao": "0.4.24",
+     "url": "https://github.com/jhonnytec/NovaTV-releases/releases/download/android-0.4.24/NovaTV-0.4.24.apk",
+     "tamanho": 9457594,
+     "data": "2026-12-19T22:34:51Z",
+     "notas": "NovaTV para Android TV 0.4.24."
+    },
+    {
+     "versao": "0.4.23",
+     "url": "https://github.com/jhonnytec/NovaTV-releases/releases/download/android-0.4.23/NovaTV-0.4.23.apk",
+     "tamanho": 9457591,
+     "data": "2026-12-19T21:19:59Z",
+     "notas": "NovaTV para Android TV 0.4.23."
+    },
+    {
+     "versao": "0.4.22",
+     "url": "https://github.com/jhonnytec/NovaTV-releases/releases/download/android-0.4.22/NovaTV-0.4.22.apk",
+     "tamanho": 9457577,
+     "data": "2026-12-19T21:01:49Z",
+     "notas": "NovaTV para Android TV 0.4.22."
+    }
+   ]
+  }
+ ],
+ "novaclear": [
+  {
+   "sistema": "Windows",
+   "itens": [
+    {
+     "versao": "1.1.8",
+     "url": "https://github.com/jhonnytec/NovaClear-releases/releases/download/windows-1.1.8/NovaClear-Setup-1.1.8.msi",
+     "tamanho": 108031512,
+     "data": "2026-12-25T21:20:54Z",
+     "notas": "Miniaturas dos vídeos e fotos do OneDrive, e os arquivos do celular não aparecem mais misturados com os do PC."
+    },
+    {
+     "versao": "1.1.5",
+     "url": "https://github.com/jhonnytec/NovaClear-releases/releases/download/windows-1.1.5/NovaClear-Setup-1.1.5.msi",
+     "tamanho": 108015126,
+     "data": "2026-12-25T20:46:43Z",
+     "notas": "Veja vídeos, imagens, documentos e músicas do PC sem sair do app, marque vários para excluir e use a nova aba Lixeira."
+    },
+    {
+     "versao": "1.1.4",
+     "url": "https://github.com/jhonnytec/NovaClear-releases/releases/download/windows-1.1.4/NovaClear-Setup-1.1.4.msi",
+     "tamanho": 107789846,
+     "data": "2026-12-25T01:51:05Z",
+     "notas": "Novo na Limpeza: relatórios de travamento do Windows, que podem ocupar vários GB."
+    }
+   ]
+  },
+  {
+   "sistema": "Android",
+   "itens": [
+    {
+     "versao": "1.0.23",
+     "url": "https://github.com/jhonnytec/NovaClear-releases/releases/download/android-1.0.23/NovaClear-1.0.23.apk",
+     "tamanho": 11048416,
+     "data": "2026-12-25T20:49:06Z",
+     "notas": "Na aba Espaço, veja documentos, músicas e downloads, marque vários para excluir e use a nova Lixeira."
+    },
+    {
+     "versao": "1.0.22",
+     "url": "https://github.com/jhonnytec/NovaClear-releases/releases/download/android-1.0.22/NovaClear-1.0.22.apk",
+     "tamanho": 11015644,
+     "data": "2026-12-25T00:16:43Z",
+     "notas": "No Sobre tem o site da família Nova, com os nossos outros apps."
+    },
+    {
+     "versao": "1.0.21",
+     "url": "https://github.com/jhonnytec/NovaClear-releases/releases/download/android-1.0.21/NovaClear-1.0.21.apk",
+     "tamanho": 11015650,
+     "data": "2026-12-14T19:44:24Z",
+     "notas": "Ajustes internos e de estabilidade."
+    }
+   ]
+  }
+ ]
+}

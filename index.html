@@ -59,6 +59,43 @@ h2{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 10px}
 .side .v{font-size:13px;color:var(--mute)}
 .side b{font-size:22px}
 .side .btn{width:100%}
+.side button.v{background:none;border:0;padding:8px 0;font:inherit;font-size:13px;text-align:left;text-decoration:underline;cursor:pointer}
+.side button.v:hover{color:var(--ink)}
+
+dialog{width:min(640px,calc(100vw - 32px));max-height:min(760px,calc(100dvh - 32px));padding:0;border:1px solid #ffffff22;border-radius:24px;background:var(--card);color:var(--ink);box-shadow:0 30px 80px #000c}
+dialog::backdrop{background:#07050cbf;backdrop-filter:blur(4px)}
+dialog[open]{display:flex;flex-direction:column}
+.dhead{display:flex;align-items:center;gap:14px;padding:22px 24px 0}
+.app>img,.app h3{cursor:pointer}
+.dhead img{flex:none;width:48px;border-radius:24%}
+.dhead h3{margin:0;font-size:22px;line-height:1.2}
+.dhead p{margin:0;color:var(--mute);font-size:14px}
+.close{margin-left:auto;flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#ffffff10;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.close:hover{background:#ffffff22}
+.tabs{display:flex;gap:8px;padding:18px 24px 0}
+.tabs button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid #ffffff22;background:#ffffff10;color:var(--mute);font:inherit;font-weight:600;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--neon);border-color:transparent;color:#fff}
+.vers{overflow-y:auto;padding:18px 24px 24px;display:grid;gap:12px}
+.ver{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;background:#00000030;border-radius:16px;padding:16px 18px}
+.ver b{font-size:20px}
+.ver .new{margin-left:8px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:#7b3fe430;color:#d9c7ff;vertical-align:3px}
+.ver small{display:block;color:var(--mute);font-size:13px}
+.ver p{grid-column:1/-1;margin:0;color:var(--mute);font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+dialog.largo{width:min(1040px,calc(100vw - 32px));max-height:calc(100dvh - 32px)}
+.passos{gap:28px}
+.passo{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:center}
+.passo.cel{grid-template-columns:minmax(0,300px) minmax(0,1fr)}
+.passo.txt{grid-template-columns:minmax(0,1fr);background:#00000030;border-radius:16px;padding:18px 20px}
+.passo img{width:100%;height:auto;border-radius:14px;border:1px solid #ffffff1f;background:#0e0b14}
+.passo h4{margin:0 0 6px;font-size:19px;line-height:1.25}
+.passo p{margin:0;color:var(--mute);font-size:15px}
+.baixe{display:flex;justify-content:center}
+@media(max-width:720px){.passo,.passo.cel{grid-template-columns:minmax(0,1fr);gap:14px}.passo.cel img{max-width:300px;margin:0 auto}}
+@media(max-width:480px){.largo #vsub{display:none}.tabs{flex-wrap:wrap}}
+.aviso{margin:0;color:var(--mute);font-size:14px}
+.close:focus-visible,.tabs button:focus-visible,.side button.v:focus-visible{outline:3px solid #f062d6;outline-offset:3px}
+@media(max-width:480px){.ver{grid-template-columns:minmax(0,1fr)}.ver .btn{width:100%}}
+
 .btn[aria-disabled=true]{opacity:.55;cursor:default;box-shadow:none}
 
 .about{background:linear-gradient(120deg,#2a1b48,#3a1640)}
@@ -82,7 +119,7 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <body>
 
 <header><div class="w">
- <a class="brand" href="#topo"><img src="img/jb.png" alt="">Família Nova</a>
+ <a class="brand" href="#topo"><img src="img/jb.svg" alt="">Família Nova</a>
  <nav><a class="x" href="#novacam">NovaCam</a><a class="x" href="#novaidm">NovaIDM</a><a class="x" href="#novatv">NovaTV</a><a class="x" href="#novaclear">Nova Clear</a><a href="#apps">Apps</a><a href="#sobre">Sobre</a></nav>
 </div></header>
 
@@ -102,7 +139,7 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <section id="apps"><div class="w">
  <h2>Os apps</h2>
- <p class="lead">Escolha o seu, veja o que ele faz e baixe a versão mais nova.</p>
+ <p class="lead">Escolha o seu, clique em Conhecer o app para ver por dentro e baixe a versão mais nova.</p>
  <div class="apps" id="list"></div>
 </div></section>
 
@@ -116,65 +153,167 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <footer><div class="w"><span>© 2026 JhonathanBoss · Soluções Digitais</span><span>Família Nova</span></div></footer>
 
+<dialog id="versoes" aria-labelledby="vtitulo">
+ <div class="dhead"><img id="vicone" src="img/jb.png" alt=""><div><h3 id="vtitulo"></h3><p id="vsub"></p></div><button class="close" type="button" aria-label="Fechar">×</button></div>
+ <div class="tabs" id="vabas" role="tablist" aria-label="Sistema"></div>
+ <div class="vers" id="vlista" role="tabpanel" tabindex="-1"></div>
+</dialog>
+
 <script>
 {
  const apps = [
   {id:'novacam', nome:'NovaCam', img:'img/novacam.svg', plat:'Windows · Android', dl:[['Windows','1.0.5','https://github.com/jhonnytec/NovaCam-releases/releases/download/windows-1.0.5/NovaCam-Setup-1.0.5.exe'],['Android','0.2.4','https://github.com/jhonnytec/NovaCam-releases/releases/download/android-0.2.4/NovaCam-0.2.4.apk']],
-   txt:'Câmera para Windows: foto, vídeo e uma janela Live pronta pra usar no OBS.',
+   txt:'Câmera para Windows e Android: foto com efeitos, vídeo no PC e uma janela Live pronta pra usar no OBS.',
    itens:['Filtros e ajustes de imagem e da webcam','Espelhar e girar, com o texto da roupa aparecendo certo','Vídeos em .mp4, salvos direto em Imagens e Vídeos','Atalhos: Espaço tira foto, R grava, F11 tela cheia']},
-  {id:'novaidm', nome:'NovaIDM', img:'img/novaidm.png', plat:'Windows · Android', dl:[['Windows','1.0.24','https://github.com/jhonnytec/NovaIDM-releases/releases/download/windows-1.0.24/NovaIDM-Setup-1.0.24.exe'],['Android','0.4.24','https://github.com/jhonnytec/NovaIDM-releases/releases/download/android-0.4.24/NovaIDM-0.4.24-A.apk']],
+  {id:'novaidm', nome:'NovaIDM', img:'img/novaidm.png', plat:'Windows · Android', dl:[['Windows','1.0.34','https://github.com/jhonnytec/NovaIDM-releases/releases/download/windows-1.0.34/NovaIDM-Setup-1.0.34.exe'],['Android','0.4.29','https://github.com/jhonnytec/NovaIDM-releases/releases/download/android-0.4.29/NovaIDM-0.4.29-A.apk']],
    txt:'Gerenciador de downloads rápido, com extensão para Chrome, Edge e Brave.',
    itens:['Várias conexões, pausa, retomada e limite de velocidade','Agendador e categorias','Torrents (magnet e .torrent) escolhendo os arquivos','Proteções: marca de "veio da internet" e recusa de torrents perigosos']},
   {id:'novatv', nome:'NovaTV', img:'img/novatv.png', plat:'Android TV · celular · tablet', dl:[['Android','0.4.24','https://github.com/jhonnytec/NovaTV-releases/releases/download/android-0.4.24/NovaTV-0.4.24.apk']],
    txt:'Player de IPTV para TV, projetor e TV box, feito para usar no controle remoto.',
    itens:['Abre direto em canais públicos abertos, sem login','Aceita a sua própria lista M3U','Toca HLS (m3u8), TS e MP4','Também funciona no celular e no tablet']},
-  {id:'novaclear', nome:'Nova Clear', img:'img/novaclear.svg', plat:'Windows · Android', dl:[['Windows','1.1.0','https://github.com/jhonnytec/NovaClear-releases/releases/download/windows-1.1.0/NovaClear-Setup-1.1.0.msi'],['Android','1.0.22','https://github.com/jhonnytec/NovaClear-releases/releases/download/android-1.0.22/NovaClear-1.0.22.apk']], rel:'NovaClear',
+  {id:'novaclear', nome:'Nova Clear', img:'img/novaclear.svg', plat:'Windows · Android', dl:[['Windows','1.1.8','https://github.com/jhonnytec/NovaClear-releases/releases/download/windows-1.1.8/NovaClear-Setup-1.1.8.msi'],['Android','1.0.23','https://github.com/jhonnytec/NovaClear-releases/releases/download/android-1.0.23/NovaClear-1.0.23.apk']], rel:'NovaClear',
    txt:'Libera espaço no celular e no PC: mostra o que está pesando e limpa sem dor de cabeça.',
    itens:['No PC: mostra as pastas e os arquivos que mais ocupam o disco','No PC: jogos, programas que abrem com o Windows, temperaturas e peças','No celular: fotos e vídeos maiores e ranking dos apps mais pesados','No celular: limpeza automática de cache, sem deslogar das contas']}
  ];
+ // Telas e passo a passo de cada app: [título, texto, imagem, largura, altura]. Sem imagem, vira um cartão só de texto.
+ // As telas usam dados de exemplo: não publicar aqui print com nome de PC, IP ou arquivo de alguém.
+ const detalhes = {
+  novacam:{
+   Windows:[
+    ['Escolha um filtro','Abra a aba Filtros e clique no que gostar. A miniatura já mostra como você vai ficar, e o filtro vale para a foto, o vídeo e a live.','novacam-pc-filtros',1280,800],
+    ['Troque o fundo e coloque emojis','Na aba Efeitos, a IA recorta você e desfoca ou troca o que está atrás. Os emojis acompanham o rosto. Tudo roda no seu PC, sem internet.','novacam-pc-efeitos',1280,800],
+    ['Acerte a imagem','Brilho, contraste, saturação, temperatura e zoom, mais os controles que a sua webcam oferece. Não gostou? Clique em Voltar ao padrão.','novacam-pc-ajustes',1280,800],
+    ['Use na live e nas chamadas','Clique em Abrir janela Live e capture essa janela no OBS. Com a câmera virtual do OBS ligada, o NovaCam aparece no Discord, no Meet, no Zoom e no TikTok Live.','novacam-pc-live',1280,800]],
+   Android:[
+    ['Escolha um filtro','Toque no botão das estrelinhas e abra Filtros. O filtro aparece na hora e sai na foto.','novacam-cel-filtros',540,930],
+    ['Desfoque ou troque o fundo','Em Fundo, a IA separa você do que está atrás. A IA roda no próprio celular, sem internet.','novacam-cel-fundo',540,930],
+    ['Coloque um emoji no rosto','Em Emojis, escolha óculos, coroa, cartola e outros. Eles acompanham o seu rosto.','novacam-cel-emojis',540,930],
+    ['Vire a webcam do PC','Toque em Vincular ao PC e aponte para o QR Code que aparece no NovaCam do computador, em Câmera › Usar a câmera do celular. Os dois precisam estar no mesmo Wi-Fi.','novacam-cel-vincular',540,930],
+    ['Modos do próprio celular','Retrato, noite, HDR e retoque aparecem na aba Câmera quando o aparelho libera.']]},
+  novaidm:{
+   Windows:[
+    ['Todos os downloads num lugar só','Veja o progresso, a velocidade e quanto falta. Pause, retome, organize por categoria e limite a velocidade para não travar a internet.','novaidm-pc-lista',1280,582],
+    ['Comece um download','Clique em Novo download e cole o endereço, um link magnet ou abra um arquivo .torrent. Dá para começar agora ou no horário do agendador.','novaidm-pc-novo',516,350],
+    ['Baixe pelo navegador','Com a extensão no Chrome, no Edge ou no Brave, o botão Baixar vídeo aparece em cima do vídeo. Em Apps suportados tem o passo a passo de cada site.','novaidm-pc-apps',496,522],
+    ['Converta e faça GIFs','No Conversor, troque o formato, tire só o áudio ou marque um trecho para virar GIF ou figurinha. O arquivo original não muda.','novaidm-pc-conversor',1280,582]],
+   Android:[
+    ['Seus downloads no celular','Cada arquivo mostra o progresso e os botões para pausar, abrir a pasta ou excluir.','novaidm-cel-lista',412,880],
+    ['Tudo separado por tipo','No menu, veja só os vídeos, as músicas, os documentos ou o que ainda está baixando.','novaidm-cel-menu',412,880],
+    ['Veja como baixar de cada app','Em Apps suportados, toque num app para abrir o passo a passo: copie o link, toque em Novo download e cole.','novaidm-cel-apps',412,880],
+    ['Conversor no bolso','Marque o começo e o fim do trecho e transforme em GIF ou figurinha, ou troque o formato do vídeo.','novaidm-cel-conversor',412,880]]},
+  novatv:{
+   Android:[
+    ['Abra e assista','Os canais públicos abertos já vêm prontos, sem login. Escolha a categoria na esquerda e o canal na direita, tudo pelo controle remoto.','novatv-canais',1280,720],
+    ['Ajuste enquanto assiste','Em Opções, ligue a legenda, mude o tamanho dela, a velocidade e o formato da tela.','novatv-player',1280,720],
+    ['Use a sua lista','Tem uma lista M3U? Abra o arquivo no aparelho e os seus canais entram no app.']]},
+  novaclear:{
+   Windows:[
+    ['Veja o lixo e limpe','A aba Limpeza soma temporários, caches e relatórios de travamento. Desmarque o que quiser manter e clique em Limpar.','novaclear-pc-limpeza',920,1080],
+    ['Descubra o que ocupa espaço','Em Armazenamento, veja cada disco e abra Downloads, Documentos, Imagens, Vídeos e Músicas sem sair do app.','novaclear-pc-armazenamento',920,800],
+    ['Marque vários e exclua','Os arquivos do computador inteiro aparecem com miniatura. Ordene pelos maiores, marque as caixinhas e exclua com uma confirmação só.','novaclear-pc-arquivos',920,880],
+    ['Apagou sem querer?','Na aba Lixeira dá para recuperar um arquivo, apagar só os marcados ou esvaziar tudo.','novaclear-pc-lixeira',920,260],
+    ['Fique de olho no PC','Na aba Sistema, acompanhe o processador, a memória e as temperaturas.','novaclear-pc-sistema',920,455]],
+   Android:[
+    ['Limpe o cache dos apps','Marque os aplicativos e toque em Aplicar. O Nova Clear faz a limpeza por você, sem sair das suas contas. Ele pede a permissão de acessibilidade para isso.','novaclear-cel-limpeza',540,932],
+    ['Descubra o que ocupa espaço','A aba Espaço mostra quanto está cheio e quais apps pesam mais.','novaclear-cel-espaco',540,856],
+    ['Apague fotos e vídeos pesados','A Galeria mostra os maiores primeiro. Marque vários, veja quanto vai liberar e exclua, sempre com confirmação.','novaclear-cel-galeria',540,932],
+    ['Documentos, músicas e downloads','Encontre os arquivos esquecidos no celular e marque os que não precisa mais.','novaclear-cel-documentos',540,856],
+    ['Apagou sem querer?','Na Lixeira, recupere o arquivo ou libere o espaço de vez. Funciona no Android 11 ou mais novo.','novaclear-cel-lixeira',540,856]]}
+ };
  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const render = () => document.getElementById('list').innerHTML = apps.map(a => `
   <article class="app" id="${a.id}">
-   <img src="${a.img}" alt="Ícone do ${esc(a.nome)}">
+   <img src="${a.img}" alt="Ícone do ${esc(a.nome)}" data-abrir="detalhes" data-app="${a.id}">
    <div>
-    <h3>${esc(a.nome)}</h3>
+    <h3 data-abrir="detalhes" data-app="${a.id}">${esc(a.nome)}</h3>
     <span class="tag">${esc(a.plat)}</span>
     <p>${esc(a.txt)}</p>
     <ul>${a.itens.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
    </div>
    <div class="side">
+    <button class="btn ghost" type="button" data-abrir="detalhes" data-app="${a.id}" aria-haspopup="dialog" aria-label="Conhecer o ${esc(a.nome)}">Conhecer o app</button>
     <span class="v">Baixar a versão mais nova</span>
     ${a.dl.map(([p,v,u]) => `<a class="btn main" href="${esc(u)}">${esc(p)} · ${esc(v)}</a>`).join("")}
-    <a class="v" href="https://github.com/jhonnytec/${a.rel || a.nome}-releases/releases">Versões anteriores</a>
+    <button class="v" type="button" data-abrir="versoes" data-app="${a.id}" aria-haspopup="dialog">Versões anteriores</button>
    </div>
   </article>`).join('');
  render();
 
- // Busca no GitHub a versão mais nova de cada sistema (tags "windows-x.y.z" e "android-x.y.z").
- // Se a busca falhar, ficam as versões escritas acima.
- const nomes = {windows:'Windows', android:'Android', mac:'Mac', linux:'Linux'};
- const ext = {windows:/\.(exe|msi)$/i, android:/\.apk$/i};
- Promise.all(apps.map(async a => {
-  const repo = `jhonnytec/${a.rel || a.nome}-releases`;
-  const r = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=50`);
-  if (!r.ok) return;
-  const rels = (await r.json()).filter(x => !x.draft && !x.prerelease)
-   .sort((x, y) => new Date(y.published_at) - new Date(x.published_at));
-  const achados = {};
-  for (const x of rels) {
-   const m = /^([a-z]+)-v?(.+)$/i.exec(x.tag_name || '');
-   if (!m) continue;
-   const so = m[1].toLowerCase();
-   if (achados[so]) continue;
-   // Versões "-B" são as do emulador (BlueStacks): o site mostra só a do celular.
-   const arqs = (x.assets || []).filter(f => (!ext[so] || ext[so].test(f.name)) && !/-B\.apk$/i.test(f.name));
-   const url = arqs.length === 1 ? arqs[0].browser_download_url : x.html_url;
-   achados[so] = [nomes[so] || m[1], m[2], url];
+ // Janela única, com dois conteúdos: "detalhes" (telas e passo a passo) e "versoes" (o que está publicado, sem ir ao GitHub).
+ const janela = document.getElementById('versoes');
+ const abas = document.getElementById('vabas');
+ const lista = document.getElementById('vlista');
+ let aberto = null, sistema = null, modo = 'versoes';
+ const tamanho = n => n ? `${Math.round(n / 1048576)} MB` : '';
+ const data = d => d ? new Date(d).toLocaleDateString('pt-BR') : '';
+ const grupos = a => modo === 'detalhes' ? Object.entries(detalhes[a.id]).map(([sistema, passos]) => ({sistema, passos})) : a.versoes || a.dl.map(([p, v, u]) => ({sistema:p, itens:[{versao:v, url:u}]}));
+ const passosHtml = g => {
+  const baixar = aberto.dl.find(d => d[0] === g.sistema);
+  return g.passos.map(([titulo, texto, img, w, h]) => `
+   <div class="passo${img ? (h > w * 1.5 ? ' cel' : '') : ' txt'}">
+    ${img ? `<img src="img/telas/${img}.webp" width="${w}" height="${h}" loading="lazy" alt="Tela do ${esc(aberto.nome)}: ${esc(titulo)}">` : ''}
+    <div><h4>${esc(titulo)}</h4><p>${esc(texto)}</p></div>
+   </div>`).join('') + (baixar ? `<div class="baixe"><a class="btn main" href="${esc(baixar[2])}">Baixar para ${esc(baixar[0])} · ${esc(baixar[1])}</a></div>` : '');
+ };
+ const mostrar = () => {
+  const gs = grupos(aberto);
+  const g = gs.find(x => x.sistema === sistema) || gs[0];
+  sistema = g.sistema;
+  document.getElementById('vicone').src = aberto.img;
+  document.getElementById('vtitulo').textContent = aberto.nome;
+  document.getElementById('vsub').textContent = modo === 'detalhes' ? aberto.txt : 'Versões disponíveis para baixar';
+  janela.classList.toggle('largo', modo === 'detalhes');
+  lista.classList.toggle('passos', modo === 'detalhes');
+  abas.innerHTML = gs.map(x => `<button type="button" role="tab" aria-controls="vlista" aria-selected="${x === g}" tabindex="${x === g ? 0 : -1}" data-sistema="${esc(x.sistema)}">${esc(x.sistema)}</button>`).join('');
+  lista.scrollTop = 0;
+  if (modo === 'detalhes') { lista.innerHTML = passosHtml(g); return; }
+  lista.innerHTML = g.itens.map((i, n) => `
+   <div class="ver">
+    <div><b>${esc(i.versao)}</b>${n ? '' : '<span class="new">Mais nova</span>'}
+     <small>${[data(i.data), tamanho(i.tamanho)].filter(Boolean).join(' · ')}</small></div>
+    <a class="btn ${n ? 'ghost' : 'main'}" href="${esc(i.url)}" aria-label="Baixar ${esc(aberto.nome)} ${esc(i.versao)} para ${esc(g.sistema)}">Baixar</a>
+    ${i.notas ? `<p>${esc(i.notas)}</p>` : ''}
+   </div>`).join('') + (aberto.versoes ? '' : `<p class="aviso">${aberto.falhou ? 'Não deu para buscar as versões anteriores agora. Tente de novo daqui a pouco.' : 'Buscando as versões anteriores…'}</p>`);
+ };
+ document.getElementById('list').addEventListener('click', e => {
+  const b = e.target.closest('[data-abrir]');
+  if (!b) return;
+  aberto = apps.find(a => a.id === b.dataset.app);
+  modo = b.dataset.abrir;
+  sistema = null;
+  mostrar();
+  janela.showModal();
+ });
+ abas.addEventListener('click', e => {
+  const b = e.target.closest('[data-sistema]');
+  if (b) { sistema = b.dataset.sistema; mostrar(); abas.querySelector('[aria-selected=true]').focus(); }
+ });
+ abas.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  const todas = [...abas.children], atual = todas.indexOf(document.activeElement);
+  todas[(atual + (e.key === 'ArrowRight' ? 1 : -1) + todas.length) % todas.length].click();
+ });
+ // O clique fora da janela chega com o próprio <dialog> como alvo.
+ janela.addEventListener('click', e => { if (e.target === janela || e.target.closest('.close')) janela.close(); });
+ janela.addEventListener('close', () => {
+  if (janela.open) return; // O aviso de fechar chega atrasado: outra janela já pode ter sido aberta.
+  // A lista de apps pode ter sido redesenhada com a janela aberta: devolve o foco ao botão que existe agora.
+  document.querySelector(`button[data-abrir="${modo}"][data-app="${aberto.id}"]`)?.focus({preventScroll:true});
+  aberto = null;
+ });
+
+ // O versoes.json é refeito a cada meia hora por um robô (scripts/versoes.mjs), porque consultar o GitHub daqui
+ // tem limite por hora. Se nem ele abrir, ficam as versões escritas acima.
+ fetch('versoes.json', {cache:'no-cache'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(v => {
+  for (const a of apps) if (v[a.id]?.length) {
+   a.versoes = v[a.id];
+   a.dl = a.versoes.map(g => [g.sistema, g.itens[0].versao, g.itens[0].url]);
   }
-  const ordem = a.dl.map(d => d[0].toLowerCase());
-  const novos = Object.keys(achados).sort((x, y) => (ordem.indexOf(x) + 1 || 99) - (ordem.indexOf(y) + 1 || 99)).map(k => achados[k]);
-  if (novos.length) a.dl = novos;
- }).map(p => p.catch(() => {}))).then(render);
+ }).catch(() => {}).then(() => {
+  for (const a of apps) a.falhou = !a.versoes;
+  render();
+  if (aberto && modo === 'versoes') mostrar();
+ });
 }
 </script>
 </body>

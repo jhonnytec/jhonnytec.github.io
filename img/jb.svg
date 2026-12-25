@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 346 266" role="img" aria-label="Logo JB">
+<defs>
+<linearGradient id="j" gradientUnits="userSpaceOnUse" x1="0" y1="32" x2="0" y2="234"><stop offset="0" stop-color="#fb39c0"/><stop offset=".45" stop-color="#ea37c0"/><stop offset="1" stop-color="#bf33d0"/></linearGradient>
+<linearGradient id="b" gradientUnits="userSpaceOnUse" x1="238" y1="2" x2="250" y2="262"><stop offset="0" stop-color="#ee43b4"/><stop offset=".17" stop-color="#ff37c8"/><stop offset=".34" stop-color="#e436d0"/><stop offset=".5" stop-color="#bb35d8"/><stop offset=".7" stop-color="#9836d4"/><stop offset="1" stop-color="#7a30c6"/></linearGradient>
+<linearGradient id="l" gradientUnits="userSpaceOnUse" x1="144" y1="0" x2="206" y2="0"><stop offset="0" stop-color="#e637c1"/><stop offset="1" stop-color="#e637c1" stop-opacity="0"/></linearGradient>
+<g id="letterB">
+<path d="M175.500 35H284C314 35 334 57 334 86C334 103 326 117 313 126.500C330 138 340.500 156 340.500 178C340.500 209 317 231 284 231H176a6.500 6.500 0 0 1-6.500-6.500V41a6 6 0 0 1 6-6z"/>
+<path d="M199 45V12.500a8 8 0 0 1 16 0V45zM233.500 45V12.500a8 8 0 0 1 16 0V45zM267.500 45V12.500a8 8 0 0 1 16 0V45zM199 221v32.500a8 8 0 0 0 16 0V221zM233.500 221v32.500a8 8 0 0 0 16 0V221zM267.500 221v32.500a8 8 0 0 0 16 0V221z"/>
+</g>
+<path id="letterJ" d="M101.500 40a6 6 0 0 1 6-6h33a6 6 0 0 1 6 6V163A70.750 70.750 0 0 1 5 163V157a6 6 0 0 1 6-6H43a6 6 0 0 1 6 6V167.700A26.250 26.250 0 0 0 101.500 167.700z"/>
+<path id="link" d="M144 111h40v39h-40z"/>
+<g id="tracks" fill="none" stroke-linejoin="round"><path d="M168 104.500H196L215.500 84.500H273M147 130.700H231M168 156.500H196.500L215 177.300H273"/></g>
+<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="346" height="266"><path fill="#fff" d="M0 0h346v266H0z"/>
+<path d="M153 104.500H196L215.500 84.500H259M152.500 130.700H217M153 156.500H196.500L215 177.300H259" fill="none" stroke="#000" stroke-width="5.400" stroke-linejoin="round"/>
+<g fill="none" stroke="#000" stroke-width="5"><circle cx="273" cy="84.500" r="14.200"/><circle cx="231" cy="130.700" r="14.200"/><circle cx="273" cy="177.300" r="14.200"/></g></mask>
+</defs>
+<g mask="url(#cut)">
+<g fill="#2b0838" stroke="#2b0838" stroke-width="7.600" stroke-linejoin="round"><use xlink:href="#letterJ"/><use xlink:href="#letterB"/><use xlink:href="#link"/></g>
+<use xlink:href="#letterB" fill="url(#b)"/><path fill="url(#b)" d="M144 111h40v39h-40z"/><path fill="url(#l)" d="M144 111h62v39h-62z"/><use xlink:href="#letterJ" fill="url(#j)"/>
+<use xlink:href="#tracks" stroke="#2b0838" stroke-width="13"/>
+<g fill="#2b0838"><circle cx="273" cy="84.500" r="20.500"/><circle cx="231" cy="130.700" r="20.500"/><circle cx="273" cy="177.300" r="20.500"/></g>
+<circle cx="273" cy="84.500" r="8.600" fill="#cc3fcb"/><circle cx="231" cy="130.700" r="8.600" fill="#a644cc"/><circle cx="273" cy="177.300" r="8.600" fill="#9438d0"/>
+</g></svg>
