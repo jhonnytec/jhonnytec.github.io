@@ -89,7 +89,7 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <div class="hero" id="topo"><div class="w">
  <div>
   <h1>Apps feitos em casa, pro seu PC, celular e TV.</h1>
-  <p>NovaCam, NovaIDM, NovaTV e Nova Clear: câmera, downloads, TV e faxina no celular, todos com o mesmo jeitinho. Grátis, leves e sem complicação.</p>
+  <p>NovaCam, NovaIDM, NovaTV e Nova Clear: câmera, downloads, TV e faxina no celular e no PC, todos com o mesmo jeitinho. Grátis, leves e sem complicação.</p>
   <div class="cta"><a class="btn main" href="#apps">Ver os apps</a><a class="btn ghost" href="#sobre">Quem faz</a></div>
  </div>
  <div class="stage" aria-hidden="true">
@@ -109,7 +109,7 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section class="about" id="sobre"><div class="w">
  <div>
   <h2>Feito pela JhonathanBoss · Soluções Digitais</h2>
-  <p class="lead" style="margin:0">A família Nova nasceu pra resolver coisas do dia a dia: gravar a webcam do jeito certo, baixar sem dor de cabeça, assistir TV na sala e liberar espaço no celular. Cada app recebe atualização por aqui, assim que sai.</p>
+  <p class="lead" style="margin:0">A família Nova nasceu pra resolver coisas do dia a dia: gravar a webcam do jeito certo, baixar sem dor de cabeça, assistir TV na sala e liberar espaço no celular e no PC. Cada app recebe atualização por aqui, assim que sai.</p>
  </div>
  <img src="img/jb.png" alt="Logo JB">
 </div></section>
@@ -128,9 +128,9 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   {id:'novatv', nome:'NovaTV', img:'img/novatv.png', plat:'Android TV · celular · tablet', dl:[['Android','0.4.24','https://github.com/jhonnytec/NovaTV-releases/releases/download/android-0.4.24/NovaTV-0.4.24.apk']],
    txt:'Player de IPTV para TV, projetor e TV box, feito para usar no controle remoto.',
    itens:['Abre direto em canais públicos abertos, sem login','Aceita a sua própria lista M3U','Toca HLS (m3u8), TS e MP4','Também funciona no celular e no tablet']},
-  {id:'novaclear', nome:'Nova Clear', img:'img/novaclear.svg', plat:'Android', dl:[['Android','1.0.21','https://github.com/jhonnytec/NovaClear-releases/releases/download/android-1.0.21/NovaClear-1.0.21.apk']], rel:'NovaClear',
-   txt:'Libera espaço no celular: mostra o que está pesando e limpa cache e mídias sem dor de cabeça.',
-   itens:['Quanto espaço fotos e vídeos ocupam, com filtro pelos maiores','Apaga várias mídias de uma vez, com a confirmação do próprio Android','Saúde do armazenamento e ranking dos apps mais pesados','Limpeza automática de cache, sem deslogar das contas']}
+  {id:'novaclear', nome:'Nova Clear', img:'img/novaclear.svg', plat:'Windows · Android', dl:[['Windows','1.1.0','https://github.com/jhonnytec/NovaClear-releases/releases/download/windows-1.1.0/NovaClear-Setup-1.1.0.msi'],['Android','1.0.22','https://github.com/jhonnytec/NovaClear-releases/releases/download/android-1.0.22/NovaClear-1.0.22.apk']], rel:'NovaClear',
+   txt:'Libera espaço no celular e no PC: mostra o que está pesando e limpa sem dor de cabeça.',
+   itens:['No PC: mostra as pastas e os arquivos que mais ocupam o disco','No PC: jogos, programas que abrem com o Windows, temperaturas e peças','No celular: fotos e vídeos maiores e ranking dos apps mais pesados','No celular: limpeza automática de cache, sem deslogar das contas']}
  ];
  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const render = () => document.getElementById('list').innerHTML = apps.map(a => `
