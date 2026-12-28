@@ -112,6 +112,13 @@
    "sistema": "Windows",
    "itens": [
     {
+     "versao": "1.2.0",
+     "url": "https://github.com/jhonnytec/NovaClear-releases/releases/download/windows-1.2.0/NovaClear-Setup-1.2.0.msi",
+     "tamanho": 108260887,
+     "data": "2026-12-28T18:59:37Z",
+     "notas": "Nova aba Uso ao vivo: quanto cada jogo e programa usa, e o FPS dos jogos. Em Sistema, a saúde dos discos em porcentagem e o teste de velocidade da internet."
+    },
+    {
      "versao": "1.1.8",
      "url": "https://github.com/jhonnytec/NovaClear-releases/releases/download/windows-1.1.8/NovaClear-Setup-1.1.8.msi",
      "tamanho": 108031512,
@@ -124,13 +131,6 @@
      "tamanho": 108015126,
      "data": "2026-12-25T20:46:43Z",
      "notas": "Veja vídeos, imagens, documentos e músicas do PC sem sair do app, marque vários para excluir e use a nova aba Lixeira."
-    },
-    {
-     "versao": "1.1.4",
-     "url": "https://github.com/jhonnytec/NovaClear-releases/releases/download/windows-1.1.4/NovaClear-Setup-1.1.4.msi",
-     "tamanho": 107789846,
-     "data": "2026-12-25T01:51:05Z",
-     "notas": "Novo na Limpeza: relatórios de travamento do Windows, que podem ocupar vários GB."
     }
    ]
   },
@@ -138,25 +138,25 @@
    "sistema": "Android",
    "itens": [
     {
+     "versao": "1.0.25",
+     "url": "https://github.com/jhonnytec/NovaClear-releases/releases/download/android-1.0.25/NovaClear-1.0.25.apk",
+     "tamanho": 11135578,
+     "data": "2026-12-28T18:58:52Z",
+     "notas": "Teste de velocidade na aba Rede: download, upload e ping, cada um separado. Nos dados móveis, avisa antes de gastar."
+    },
+    {
+     "versao": "1.0.24",
+     "url": "https://github.com/jhonnytec/NovaClear-releases/releases/download/android-1.0.24/NovaClear-1.0.24.apk",
+     "tamanho": 11119200,
+     "data": "2026-12-28T14:39:10Z",
+     "notas": "Compartilhe um aplicativo instalado: toque nele na aba Limpeza e escolha \"Compartilhar APK\" ou \"Salvar APK em Downloads\". Logo mais nítido e títulos que não cortam mais."
+    },
+    {
      "versao": "1.0.23",
      "url": "https://github.com/jhonnytec/NovaClear-releases/releases/download/android-1.0.23/NovaClear-1.0.23.apk",
      "tamanho": 11048416,
      "data": "2026-12-25T20:49:06Z",
      "notas": "Na aba Espaço, veja documentos, músicas e downloads, marque vários para excluir e use a nova Lixeira."
-    },
-    {
-     "versao": "1.0.22",
-     "url": "https://github.com/jhonnytec/NovaClear-releases/releases/download/android-1.0.22/NovaClear-1.0.22.apk",
-     "tamanho": 11015644,
-     "data": "2026-12-25T00:16:43Z",
-     "notas": "No Sobre tem o site da família Nova, com os nossos outros apps."
-    },
-    {
-     "versao": "1.0.21",
-     "url": "https://github.com/jhonnytec/NovaClear-releases/releases/download/android-1.0.21/NovaClear-1.0.21.apk",
-     "tamanho": 11015650,
-     "data": "2026-12-14T19:44:24Z",
-     "notas": "Ajustes internos e de estabilidade."
     }
    ]
   }
