@@ -112,6 +112,13 @@
    "sistema": "Windows",
    "itens": [
     {
+     "versao": "1.2.1",
+     "url": "https://github.com/jhonnytec/NovaClear-releases/releases/download/windows-1.2.1/NovaClear-Setup-1.2.1.msi",
+     "tamanho": 108260887,
+     "data": "2026-12-29T17:15:36Z",
+     "notas": "Em Sistema, a saúde dos discos agora mostra os desligamentos bruscos e, em mais SSDs, o total gravado."
+    },
+    {
      "versao": "1.2.0",
      "url": "https://github.com/jhonnytec/NovaClear-releases/releases/download/windows-1.2.0/NovaClear-Setup-1.2.0.msi",
      "tamanho": 108260887,
@@ -124,13 +131,6 @@
      "tamanho": 108031512,
      "data": "2026-12-25T21:20:54Z",
      "notas": "Miniaturas dos vídeos e fotos do OneDrive, e os arquivos do celular não aparecem mais misturados com os do PC."
-    },
-    {
-     "versao": "1.1.5",
-     "url": "https://github.com/jhonnytec/NovaClear-releases/releases/download/windows-1.1.5/NovaClear-Setup-1.1.5.msi",
-     "tamanho": 108015126,
-     "data": "2026-12-25T20:46:43Z",
-     "notas": "Veja vídeos, imagens, documentos e músicas do PC sem sair do app, marque vários para excluir e use a nova aba Lixeira."
     }
    ]
   },
