@@ -84,6 +84,13 @@
    "sistema": "Android",
    "itens": [
     {
+     "versao": "0.4.29",
+     "url": "https://github.com/jhonnytec/NovaTV-releases/releases/download/android-0.4.29/NovaTV-0.4.29.apk",
+     "tamanho": 9457586,
+     "data": "2026-12-29T20:34:13Z",
+     "notas": "NovaTV para Android TV 0.4.29."
+    },
+    {
      "versao": "0.4.28",
      "url": "https://github.com/jhonnytec/NovaTV-releases/releases/download/android-0.4.28/NovaTV-0.4.28.apk",
      "tamanho": 9457592,
@@ -96,13 +103,6 @@
      "tamanho": 9457573,
      "data": "2026-12-25T23:01:09Z",
      "notas": "NovaTV para Android TV 0.4.27."
-    },
-    {
-     "versao": "0.4.26",
-     "url": "https://github.com/jhonnytec/NovaTV-releases/releases/download/android-0.4.26/NovaTV-0.4.26.apk",
-     "tamanho": 9457592,
-     "data": "2026-12-25T22:47:16Z",
-     "notas": "NovaTV para Android TV 0.4.26."
     }
    ]
   }
