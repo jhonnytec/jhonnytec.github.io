@@ -112,6 +112,13 @@
    "sistema": "Windows",
    "itens": [
     {
+     "versao": "1.2.2",
+     "url": "https://github.com/jhonnytec/NovaClear-releases/releases/download/windows-1.2.2/NovaClear-Setup-1.2.2.msi",
+     "tamanho": 108264983,
+     "data": "2026-12-31T12:07:49Z",
+     "notas": "Em Sistema, a saúde aparece em mais discos SATA e USB. Um disco interno que não responde continua na lista, com um aviso."
+    },
+    {
      "versao": "1.2.1",
      "url": "https://github.com/jhonnytec/NovaClear-releases/releases/download/windows-1.2.1/NovaClear-Setup-1.2.1.msi",
      "tamanho": 108260887,
@@ -124,13 +131,6 @@
      "tamanho": 108260887,
      "data": "2026-12-28T18:59:37Z",
      "notas": "Nova aba Uso ao vivo: quanto cada jogo e programa usa, e o FPS dos jogos. Em Sistema, a saúde dos discos em porcentagem e o teste de velocidade da internet."
-    },
-    {
-     "versao": "1.1.8",
-     "url": "https://github.com/jhonnytec/NovaClear-releases/releases/download/windows-1.1.8/NovaClear-Setup-1.1.8.msi",
-     "tamanho": 108031512,
-     "data": "2026-12-25T21:20:54Z",
-     "notas": "Miniaturas dos vídeos e fotos do OneDrive, e os arquivos do celular não aparecem mais misturados com os do PC."
     }
    ]
   },
