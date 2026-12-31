@@ -138,6 +138,13 @@
    "sistema": "Android",
    "itens": [
     {
+     "versao": "1.0.27",
+     "url": "https://github.com/jhonnytec/NovaClear-releases/releases/download/android-1.0.27/NovaClear-1.0.27.apk",
+     "tamanho": 21697923,
+     "data": "2026-12-31T15:20:08Z",
+     "notas": "Menu lateral no lugar da barra de baixo, nova aba Sistema com as peças do celular e leitura opcional dos ciclos da bateria, sem computador."
+    },
+    {
      "versao": "1.0.26",
      "url": "https://github.com/jhonnytec/NovaClear-releases/releases/download/android-1.0.26/NovaClear-1.0.26.apk",
      "tamanho": 11151973,
@@ -150,13 +157,6 @@
      "tamanho": 11135578,
      "data": "2026-12-28T18:58:52Z",
      "notas": "Teste de velocidade na aba Rede: download, upload e ping, cada um separado. Nos dados móveis, avisa antes de gastar."
-    },
-    {
-     "versao": "1.0.24",
-     "url": "https://github.com/jhonnytec/NovaClear-releases/releases/download/android-1.0.24/NovaClear-1.0.24.apk",
-     "tamanho": 11119200,
-     "data": "2026-12-28T14:39:10Z",
-     "notas": "Compartilhe um aplicativo instalado: toque nele na aba Limpeza e escolha \"Compartilhar APK\" ou \"Salvar APK em Downloads\". Logo mais nítido e títulos que não cortam mais."
     }
    ]
   }
