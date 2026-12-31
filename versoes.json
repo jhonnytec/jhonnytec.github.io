@@ -138,6 +138,13 @@
    "sistema": "Android",
    "itens": [
     {
+     "versao": "1.0.28",
+     "url": "https://github.com/jhonnytec/NovaClear-releases/releases/download/android-1.0.28/NovaClear-1.0.28.apk",
+     "tamanho": 21697913,
+     "data": "2026-12-31T15:55:47Z",
+     "notas": "No Xiaomi, o app ensina a ver os ciclos da bateria pelo código da própria marca e avisa quando o celular não deixa medir a saúde."
+    },
+    {
      "versao": "1.0.27",
      "url": "https://github.com/jhonnytec/NovaClear-releases/releases/download/android-1.0.27/NovaClear-1.0.27.apk",
      "tamanho": 21697923,
@@ -150,13 +157,6 @@
      "tamanho": 11151973,
      "data": "2026-12-31T12:33:06Z",
      "notas": "Saúde da bateria na aba Bateria: quanto ela ainda guarda, comparada com a de fábrica. Na maioria dos celulares é uma estimativa."
-    },
-    {
-     "versao": "1.0.25",
-     "url": "https://github.com/jhonnytec/NovaClear-releases/releases/download/android-1.0.25/NovaClear-1.0.25.apk",
-     "tamanho": 11135578,
-     "data": "2026-12-28T18:58:52Z",
-     "notas": "Teste de velocidade na aba Rede: download, upload e ping, cada um separado. Nos dados móveis, avisa antes de gastar."
     }
    ]
   }
